@@ -1,6 +1,7 @@
 # Import the required libraries.
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
 from imblearn.under_sampling import RandomUnderSampler as RUS
 from imblearn.over_sampling import (
@@ -17,7 +18,8 @@ from data_pipeline import *
 
 
 # Constant variables.
-PATH_CONFIG = "../config/config.yaml"
+BASE_DIR = Path(__file__).resolve().parent.parent
+PATH_CONFIG = BASE_DIR / "config" / "config.yaml"
 
 
 # Function for load data.

@@ -8,10 +8,12 @@ import pandas as pd
 import utils
 import data_pipeline
 import preprocessing
+from pathlib import Path
 
 
 # Constant variables.
-PATH_CONFIG = "../config/config.yaml"
+BASE_DIR = Path(__file__).resolve().parent.parent
+PATH_CONFIG = BASE_DIR / "config" / "config.yaml"
 
 
 # Load serialized estimators.

@@ -5,6 +5,7 @@ import hashlib
 
 import pandas as pd
 import numpy as np
+from pathlib import Path
 
 from sklearn.neighbors import KNeighborsClassifier as KNN
 from sklearn.linear_model import LogisticRegression as LGR
@@ -26,7 +27,8 @@ warnings.filterwarnings("ignore")
 
 
 # Constant variables.
-PATH_CONFIG = "../config/config.yaml"
+BASE_DIR = Path(__file__).resolve().parent.parent
+PATH_CONFIG = BASE_DIR / "config" / "config.yaml"
 
 
 # Function to load preprocessed data.

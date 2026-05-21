@@ -5,10 +5,12 @@ import copy
 
 from sklearn.model_selection import train_test_split
 from utils import *
+from pathlib import Path
 
 
 # Constant variables.
-PATH_CONFIG = "../config/config.yaml"
+BASE_DIR = Path(__file__).resolve().parent.parent
+PATH_CONFIG = BASE_DIR / "config" / "config.yaml"
 RANDOM_STATE = 123
 
 

@@ -1,12 +1,12 @@
 # Docker container will have Python version: 3.12-slim.
 # Check the Python image in https://hub.docker.com/_/python
-FROM python:3.12-slim
+FROM python:3.11.9-slim
 
 # Set working directory to execute our program.
 WORKDIR /home
 
 # Copy anything needed to Docker container.
-COPY ./requirements.txt
+COPY ./requirements.txt ./
 COPY ./src ./src/
 COPY ./models ./models/
 COPY ./config ./config/

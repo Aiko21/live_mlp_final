@@ -5,10 +5,12 @@ import requests
 from PIL import Image
 
 import utils
+from pathlib import Path
 
 # Constant variables.
-PATH_CONFIG = "../config/config.yaml"
-PATH_IMAGE = "../assets/header_images.jpg"
+BASE_DIR = Path(__file__).resolve().parent.parent
+PATH_CONFIG = BASE_DIR / "config" / "config.yaml"
+PATH_IMAGE = BASE_DIR / "assets" / "header_images.jpg"
 
 
 config = utils.load_config(PATH_CONFIG)
@@ -103,7 +105,7 @@ with st.form(key = "air_data_form"):
 
         # Create a loading animation while predicting.
         with st.spinner("Sending data to prediction server ..."):
-            res = requests.post("http://localhost:8080/predict", json=raw_data).json()
+            res = requests.post("http://api:8080/predict", json=raw_data).json()
 
         # Parse the prediction.
         if res["error_msg"] != "":
